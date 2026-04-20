@@ -1,0 +1,81 @@
+@use '../../index.scss' as *;
+
+.item-wrapper {
+  width: 100%;
+  padding: 24px 0 0 0;
+}
+
+.goal-card {
+  width: 100%;
+  border: none !important;
+  border-radius: 0 0 $border-radius $border-radius !important;
+  background-color: #98e8d1 !important;
+  box-shadow: none !important;
+  margin: 0;
+}
+
+.goal-card .card-body {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.goal-card .card-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+  color: #111;
+}
+
+.goal-card .card-text {
+  font-size: 1.25rem;
+  color: #111;
+  margin-bottom: 12px;
+}
+
+.goal-card .fw-bold {
+  font-weight: 700 !important;
+}
+
+.goal-card .btn {
+  display: block;
+  margin: 18px auto 0 auto;
+  background-color: $primary !important;
+  border: none !important;
+  color: white !important;
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 10px 28px;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+
+
+.goal-card .btn:hover,
+.goal-card .btn:focus,
+.goal-card .btn:active {
+  background-color: $secondary !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+  .goal-card .card-body {
+    min-height: 260px;
+    padding: 24px 12px;
+  }
+
+  .goal-card .card-title {
+    font-size: 1.6rem;
+  }
+
+  .goal-card .card-text,
+  .goal-card .btn {
+    font-size: 1.05rem;
+  }
+}

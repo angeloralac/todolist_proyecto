@@ -1,0 +1,35 @@
+@use '../../index.scss' as *;
+
+.menu-navbar {
+  background-color: $third;
+  padding: 16px 0;
+}
+
+.menu-brand {
+  color: white !important;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.menu-navbar .nav-link {
+  color: white !important;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-left: 16px;
+}
+
+.menu-navbar .nav-link:hover {
+  opacity: 0.85;
+}
+
+.menu-navbar .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.menu-navbar .navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.menu-navbar .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}

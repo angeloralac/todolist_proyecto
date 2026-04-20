@@ -1,0 +1,38 @@
+.form-task-goal {
+  width: 100%;
+  max-width: 500px;
+  margin: 50 px auto 0 auto;
+  padding: 24px;
+  background-color: #f8f9fa;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-task-goal .form-label {
+  font-weight: 600;
+  color: #212529;
+}
+
+.form-task-goal .form-control {
+  border-radius: 10px;
+  padding: 10px 12px;
+  border: 1px solid #ced4da;
+}
+
+.form-task-goal .form-control:focus {
+  box-shadow: none;
+  border-color: #86b7fe;
+}
+
+.form-task-goal textarea.form-control {
+  resize: none;
+}
+
+.form-task-goal .btn {
+  width: 100%;
+  margin-top: 10px;
+  border: none;
+  border-radius: 999px;
+  padding: 12px;
+  font-weight: 600;
+}
