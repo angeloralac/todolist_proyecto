@@ -5,6 +5,7 @@ type menu = {
     active: string;}
 
 type MenuState = {
+    setActive: any;
     menu: menu;
     setMenu: (menu: menu) => void;
 };
