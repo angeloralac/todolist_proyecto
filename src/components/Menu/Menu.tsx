@@ -2,8 +2,11 @@ import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
 import './Menu.scss';
+import { useMenuStore } from '../Store/menuStore';
 
 function Menu() {
+  const active = useMenuStore((state) => state.menu.active);
+  const setActive = useMenuStore((state) => state.setActive);
   return (
     <Navbar expand="lg" className="menu-navbar">
       <Container>
@@ -14,9 +17,9 @@ function Menu() {
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
 
         <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="ms-auto">
-            <Nav.Link href="#tareas">Tareas</Nav.Link>
-            <Nav.Link href="#metas">Metas</Nav.Link>
+          <Nav activeKey={active} onSelect={(selectedKey) => setActive(selectedKey ?? 'tasks')} className="ms-auto">
+            <Nav.Link eventKey="tasks">Tareas</Nav.Link>
+              <Nav.Link eventKey="metas">Metas</Nav.Link>
           </Nav>
         </Navbar.Collapse>
       </Container>
