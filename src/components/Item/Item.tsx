@@ -3,25 +3,30 @@ import Card from 'react-bootstrap/Card';
 import './Item.scss';
 
 import type { Task } from '../Store/taskStore';
-import type { goal, Goal } from '../Store/goalStore';
+import type { goal } from '../Store/goalStore';
 import { useTaskStore } from '../Store/taskStore';
 import { useGoalStore } from '../Store/goalStore';    
 import { useMenuStore } from '../Store/menuStore';
 
-const {removeTask} = useTaskStore.getState();
-const {removeGoal} = useGoalStore.getState();
 
-function Item(props: { item: Task | Goal }) {
+function Item(props: { item: Task | goal }) {
 
   const isActiveInMenu = useMenuStore((state) => state.menu.active);
+
+  const removeTask = useTaskStore((state) => state.removeTask);
+  const removeGoal = useGoalStore((state) => state.removeGoal);
+
   const handleRemove = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
+
     if (isActiveInMenu === 'tasks') {
-      removeTask(props.item.id);
+      removeTask((props.item as Task)._id);
     } else {
-      removeGoal(props.item.id);
+      removeGoal((props.item as goal)._id);
     }
   }
+console.log("ITEM COMPLETO:", props.item);
+console.log("ID GOAL:", (props.item as any)._id);
 
   return (
     <div className="item-wrapper">
@@ -39,7 +44,7 @@ function Item(props: { item: Task | Goal }) {
             Fecha de Vencimiento
           </Card.Text>
           <Card.Text>
-            {props.item.dueDate}
+            {props.item.duedate}
           </Card.Text>
 
           <Button onClick={handleRemove}>Elimnar</Button>
